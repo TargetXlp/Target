@@ -31,558 +31,8 @@
 
         <!-- Template Stylesheet -->
         <link href="css/style.css" rel="stylesheet">
-        <style>
-            .portfolio-additions {
-                --portfolio-accent: var(--bs-primary, #ff0000);
-                --portfolio-ink: #17212b;
-                --portfolio-muted: #687581;
-            }
-
-            .portfolio-additions .portfolio-intro {
-                max-width: 720px;
-            }
-
-            .portfolio-additions .portfolio-kicker {
-                display: inline-block;
-                margin-bottom: .75rem;
-                color: var(--portfolio-accent);
-                font-family: Saira, sans-serif;
-                font-size: .9rem;
-                font-weight: 700;
-                letter-spacing: .12em;
-                text-transform: uppercase;
-            }
-
-            .portfolio-additions .portfolio-description {
-                color: var(--portfolio-muted);
-                line-height: 1.8;
-            }
-
-            .portfolio-additions .portfolio-carousel {
-                position: relative;
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 1rem;
-            }
-
-            .portfolio-additions .portfolio-track {
-                display: flex;
-                flex: 1;
-                gap: 1.25rem;
-                overflow-x: auto;
-                padding: .5rem .15rem 1.25rem;
-                scroll-behavior: smooth;
-                scroll-snap-type: x mandatory;
-                scrollbar-width: none;
-            }
-
-            .portfolio-additions .portfolio-track::-webkit-scrollbar {
-                display: none;
-            }
-
-            .portfolio-additions .portfolio-arrow {
-                display: inline-flex;
-                flex: 0 0 46px;
-                width: 46px;
-                height: 46px;
-                align-items: center;
-                justify-content: center;
-                border: 1px solid rgba(23, 33, 43, .12);
-                border-radius: 50%;
-                background: #fff;
-                color: var(--portfolio-ink);
-                transition: background-color .2s ease, color .2s ease, opacity .2s ease;
-            }
-
-            .portfolio-additions .portfolio-arrow:hover:not(:disabled) {
-                border-color: var(--portfolio-accent);
-                background: var(--portfolio-accent);
-                color: #fff;
-            }
-
-            .portfolio-additions .portfolio-arrow:disabled {
-                cursor: default;
-                opacity: .35;
-            }
-
-            .portfolio-additions .social-video-card {
-                flex: 0 0 min(72vw, 236px);
-                overflow: hidden;
-                border: 1px solid rgba(23, 33, 43, .08);
-                border-radius: .9rem;
-                background: #fff;
-                box-shadow: 0 12px 35px rgba(23, 33, 43, .07);
-                scroll-snap-align: start;
-            }
-
-            .portfolio-additions .video-placeholder {
-                position: relative;
-                display: grid;
-                aspect-ratio: 9 / 12;
-                place-items: center;
-                overflow: hidden;
-                background: linear-gradient(145deg, #f3f5f7, #e8edf1);
-                color: var(--portfolio-accent);
-            }
-
-            .portfolio-additions .video-placeholder::before,
-            .portfolio-additions .video-placeholder::after {
-                position: absolute;
-                width: 180px;
-                height: 180px;
-                border: 1px solid rgba(255, 0, 0, .08);
-                border-radius: 50%;
-                content: "";
-            }
-
-            .portfolio-additions .video-placeholder::after {
-                width: 240px;
-                height: 240px;
-            }
-
-            .portfolio-additions .video-placeholder-content {
-                z-index: 1;
-                text-align: center;
-            }
-
-            .portfolio-additions .video-play-icon {
-                display: grid;
-                width: 64px;
-                height: 64px;
-                margin: 0 auto 1rem;
-                place-items: center;
-                border: 1px solid rgba(255, 0, 0, .2);
-                border-radius: 50%;
-                background: rgba(255, 255, 255, .8);
-                font-size: 1.25rem;
-            }
-
-            .portfolio-additions .video-placeholder-label {
-                color: var(--portfolio-muted);
-                font-size: .85rem;
-            }
-
-            .portfolio-additions .portfolio-social-carousel [data-carousel-prev] {
-                order: 1;
-            }
-
-            .portfolio-additions .portfolio-social-carousel .portfolio-track {
-                order: 2;
-            }
-
-            .portfolio-additions .portfolio-social-carousel [data-carousel-next] {
-                order: 3;
-            }
-
-            .portfolio-additions .portfolio-pagination {
-                display: flex;
-                flex: 0 0 100%;
-                justify-content: center;
-                gap: .55rem;
-                order: 4;
-                padding-top: .15rem;
-            }
-
-            .portfolio-additions .portfolio-indicator {
-                width: 9px;
-                height: 9px;
-                padding: 0;
-                border: 0;
-                border-radius: 1rem;
-                background: rgba(23, 33, 43, .24);
-                transition: width .2s ease, background-color .2s ease;
-            }
-
-            .portfolio-additions .portfolio-indicator[aria-pressed="true"] {
-                width: 24px;
-                background: var(--portfolio-accent);
-            }
-
-            .portfolio-additions .result-card {
-                min-width: 0;
-                padding: 1.5rem;
-                border: 1px solid rgba(23, 33, 43, .08);
-                border-top: 3px solid var(--portfolio-accent);
-                border-radius: 1rem;
-                background: #fff;
-                box-shadow: 0 12px 35px rgba(23, 33, 43, .07);
-            }
-
-            .portfolio-additions.portfolio-results {
-                background: #fff;
-            }
-
-            .portfolio-additions.portfolio-results > .container {
-                max-width: 1480px;
-            }
-
-            .portfolio-additions.portfolio-results .portfolio-kicker {
-                color: var(--portfolio-accent);
-            }
-
-            .portfolio-additions.portfolio-results h2 {
-                color: var(--portfolio-ink);
-            }
-
-            .portfolio-additions.portfolio-results .portfolio-description {
-                color: var(--portfolio-muted);
-            }
-
-            .portfolio-additions .results-image-carousel {
-                display: grid;
-                grid-template-columns: 46px minmax(0, 1fr) 46px;
-                align-items: center;
-                gap: 1rem;
-            }
-
-            .portfolio-additions .results-carousel-track {
-                --results-visible-count: 3;
-                display: flex;
-                min-width: 0;
-                gap: 1.25rem;
-                overflow-x: auto;
-                scroll-behavior: smooth;
-                scroll-snap-type: x mandatory;
-                scrollbar-width: none;
-            }
-
-            .portfolio-additions .results-carousel-track::-webkit-scrollbar {
-                display: none;
-            }
-
-            .portfolio-additions .results-image-slide {
-                min-width: 0;
-                flex: 0 0 calc((100% - 2.5rem) / 3);
-                scroll-snap-align: start;
-            }
-
-            .portfolio-additions .results-image-card {
-                display: grid;
-                width: 100%;
-                aspect-ratio: 4 / 3;
-                overflow: hidden;
-                padding: 0;
-                border: 1px solid rgba(23, 33, 43, .12);
-                border-radius: .9rem;
-                background: #f7f8fa;
-                box-shadow: 0 12px 28px rgba(23, 33, 43, .08);
-                cursor: zoom-in;
-                scroll-snap-align: start;
-            }
-
-            .portfolio-additions .results-image-card img {
-                display: block;
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-                object-position: center;
-            }
-
-            .portfolio-additions .results-image-placeholder {
-                display: grid;
-                width: 100%;
-                height: 100%;
-                place-items: center;
-                padding: 1.5rem;
-                border: 1px dashed rgba(23, 33, 43, .2);
-                border-radius: inherit;
-                background: linear-gradient(145deg, #fff, #f1f3f5);
-                color: var(--portfolio-muted);
-                font-family: Saira, sans-serif;
-                line-height: 1.5;
-                overflow-wrap: anywhere;
-                text-align: center;
-            }
-
-            .portfolio-additions .results-carousel-arrow {
-                display: inline-flex;
-                width: 46px;
-                height: 46px;
-                align-items: center;
-                justify-content: center;
-                border: 1px solid rgba(23, 33, 43, .16);
-                border-radius: 50%;
-                background: #fff;
-                color: var(--portfolio-ink);
-                transition: background-color .2s ease, color .2s ease, opacity .2s ease;
-            }
-
-            .portfolio-additions .results-carousel-arrow:hover:not(:disabled) {
-                border-color: var(--portfolio-accent);
-                background: var(--portfolio-accent);
-                color: #fff;
-            }
-
-            .portfolio-additions .results-carousel-arrow:disabled {
-                cursor: default;
-                opacity: .35;
-            }
-
-            .portfolio-additions .results-pagination {
-                display: flex;
-                grid-column: 1 / -1;
-                justify-content: center;
-                gap: .55rem;
-                padding-top: .5rem;
-            }
-
-            .portfolio-additions .results-indicator {
-                width: 9px;
-                height: 9px;
-                padding: 0;
-                border: 0;
-                border-radius: 1rem;
-                background: rgba(23, 33, 43, .24);
-                transition: width .2s ease, background-color .2s ease;
-            }
-
-            .portfolio-additions .results-indicator[aria-current="true"] {
-                width: 24px;
-                background: var(--portfolio-accent);
-            }
-
-            .portfolio-additions .results-lightbox {
-                position: fixed;
-                width: min(94vw, 1200px);
-                max-width: none;
-                height: min(90vh, 850px);
-                max-height: none;
-                padding: 3.5rem 1rem 1rem;
-                border: 0;
-                border-radius: 1rem;
-                background: #171b20;
-                color: #fff;
-            }
-
-            .portfolio-additions .results-lightbox::backdrop {
-                background: rgba(0, 0, 0, .82);
-            }
-
-            .portfolio-additions .results-lightbox-close {
-                position: absolute;
-                top: .75rem;
-                right: .75rem;
-                display: grid;
-                width: 40px;
-                height: 40px;
-                place-items: center;
-                border: 1px solid rgba(255, 255, 255, .25);
-                border-radius: 50%;
-                background: transparent;
-                color: #fff;
-            }
-
-            .portfolio-additions .results-lightbox-content {
-                display: grid;
-                width: 100%;
-                height: 100%;
-                place-items: center;
-            }
-
-            .portfolio-additions .results-lightbox-image {
-                max-width: 100%;
-                max-height: 100%;
-                object-fit: contain;
-            }
-
-            .portfolio-additions .results-image-placeholder--zoomed {
-                width: min(100%, 900px);
-                height: min(100%, 675px);
-                font-size: clamp(1.25rem, 3vw, 2rem);
-            }
-
-            @media (min-width: 768px) and (max-width: 991.98px) {
-                .portfolio-additions .results-carousel-track {
-                    --results-visible-count: 2;
-                }
-
-                .portfolio-additions .results-image-slide {
-                    flex-basis: calc((100% - 1.25rem) / 2);
-                }
-            }
-
-            .portfolio-additions.portfolio-cta {
-                overflow: hidden;
-                background: #fff;
-            }
-
-            .portfolio-additions .portfolio-contact-content {
-                max-width: 610px;
-                margin: 0 auto;
-                text-align: center;
-            }
-
-            .portfolio-additions .portfolio-contact-kicker,
-            .portfolio-additions .portfolio-contact-note {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: .8rem;
-            }
-
-            .portfolio-additions .portfolio-contact-kicker {
-                margin-bottom: 1.5rem;
-                color: var(--portfolio-accent);
-                font-family: Saira, sans-serif;
-                font-size: .9rem;
-                font-weight: 700;
-                letter-spacing: .08em;
-            }
-
-            .portfolio-additions .portfolio-contact-kicker::before,
-            .portfolio-additions .portfolio-contact-kicker::after,
-            .portfolio-additions .portfolio-contact-note::before,
-            .portfolio-additions .portfolio-contact-note::after {
-                flex: 1 1 48px;
-                max-width: 78px;
-                height: 1px;
-                background: #bec3c8;
-                content: "";
-            }
-
-            .portfolio-additions .portfolio-contact-title {
-                margin-bottom: .65rem;
-                color: #111;
-                font-family: Saira, sans-serif;
-                font-size: clamp(2rem, 3.2vw, 2.8rem);
-                font-weight: 700;
-                line-height: 1.15;
-            }
-
-            .portfolio-additions .portfolio-contact-subtitle {
-                margin-bottom: 1rem;
-                color: #111;
-                font-family: Saira, sans-serif;
-                font-size: clamp(1.15rem, 2vw, 1.45rem);
-                font-weight: 600;
-                line-height: 1.4;
-            }
-
-            .portfolio-additions .portfolio-contact-description {
-                max-width: 560px;
-                margin: 0 auto 1.5rem;
-                color: var(--portfolio-muted);
-                line-height: 1.7;
-            }
-
-            .portfolio-additions .portfolio-whatsapp-button {
-                display: inline-flex;
-                min-height: 54px;
-                align-items: center;
-                justify-content: center;
-                gap: .7rem;
-                padding: .8rem 1.45rem;
-                border: 0;
-                border-radius: 999px;
-                background: #00c853;
-                box-shadow: 0 10px 24px rgba(0, 200, 83, .25);
-                color: #fff;
-                font-weight: 700;
-                text-decoration: none;
-                transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
-            }
-
-            .portfolio-additions .portfolio-whatsapp-button:hover,
-            .portfolio-additions .portfolio-whatsapp-button:focus-visible {
-                transform: translateY(-2px);
-                background: #00b84a;
-                box-shadow: 0 14px 28px rgba(0, 184, 74, .3);
-                color: #fff;
-            }
-
-            .portfolio-additions .portfolio-whatsapp-button:focus-visible {
-                outline: 3px solid rgba(0, 200, 83, .35);
-                outline-offset: 3px;
-            }
-
-            .portfolio-additions .portfolio-whatsapp-button i {
-                font-size: 1.35rem;
-            }
-
-            .portfolio-additions .portfolio-contact-note {
-                margin-top: 1.35rem;
-                color: var(--portfolio-muted);
-                font-size: .9rem;
-            }
-
-            .portfolio-additions .portfolio-contact-image {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .portfolio-additions .portfolio-contact-image img {
-                display: block;
-                width: 100%;
-                height: auto;
-                max-height: 520px;
-                object-fit: contain;
-                object-position: center;
-            }
-
-            @media (max-width: 767.98px) {
-                .portfolio-additions .portfolio-contact-content {
-                    padding: 0 .25rem;
-                }
-
-                .portfolio-additions .portfolio-contact-image img {
-                    max-height: 380px;
-                }
-            }
-
-            @media (max-width: 767.98px) {
-                .portfolio-additions .portfolio-carousel {
-                    gap: .5rem;
-                }
-
-                .portfolio-additions .portfolio-arrow {
-                    flex-basis: 38px;
-                    width: 38px;
-                    height: 38px;
-                }
-
-                .portfolio-additions .portfolio-track {
-                    gap: .9rem;
-                }
-
-                .portfolio-additions .social-video-card {
-                    flex-basis: min(100%, 236px);
-                }
-
-                .portfolio-additions .results-image-carousel {
-                    grid-template-columns: 38px minmax(0, 1fr) 38px;
-                    gap: .5rem;
-                }
-
-                .portfolio-additions .results-carousel-track {
-                    --results-visible-count: 1;
-                    gap: .75rem;
-                }
-
-                .portfolio-additions .results-image-slide {
-                    flex-basis: 100%;
-                }
-
-                .portfolio-additions .results-carousel-arrow {
-                    width: 38px;
-                    height: 38px;
-                }
-
-            }
-
-            @media (prefers-reduced-motion: reduce) {
-                .portfolio-additions .portfolio-track,
-                .portfolio-additions .results-carousel-track {
-                    scroll-behavior: auto;
-                }
-
-                .portfolio-additions .wow {
-                    animation: none !important;
-                    visibility: visible !important;
-                }
-            }
-        </style>
+        <!-- Estilos específicos del portafolio -->
+        <link href="css/portafolio.css" rel="stylesheet">
     </head>
 
     <body>
@@ -1534,76 +984,90 @@
         </div>
         <!-- Project End -->
 
-        <!-- Labor social: sustituir cada espacio provisional por el video real cuando esté disponible. -->
-        <section class="portfolio-additions portfolio-social bg-light py-5" aria-labelledby="portfolio-social-title">
+        <!-- Labor social: proyectos audiovisuales -->
+        <section class="portfolio-additions portfolio-social py-5" aria-labelledby="portfolio-social-title">
             <div class="container py-3 py-lg-4">
                 <header class="portfolio-intro text-center mx-auto pb-4 wow fadeInUp">
-                    <h2 id="portfolio-social-title" class="display-6 mb-3">Labor social</h2>
-                    <p class="portfolio-description mb-0">Impulsamos acciones e iniciativas para contribuir al bienestar de nuestra comunidad.</p>
+                    <h2 id="portfolio-social-title" class="display-6 mb-3">Nuestro trabajo</h2>
+                    <p class="portfolio-description mb-0">Conoce una selección de nuestros proyectos, producciones audiovisuales, campañas publicitarias y contenidos desarrollados para impulsar marcas y negocios.</p>
                 </header>
 
-                <div class="portfolio-carousel portfolio-social-carousel" data-portfolio-carousel>
-                    <button class="portfolio-arrow" type="button" data-carousel-prev aria-label="Ver videos anteriores">
-                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                    </button>
-                    <div class="portfolio-track" data-carousel-track role="list" aria-label="Galería de videos de labor social" tabindex="0">
-                        <article class="social-video-card" role="listitem">
-                            <div class="video-placeholder">
-                                <!-- Incorporar aquí el video real de labor social. -->
-                                <div class="video-placeholder-content">
-                                    <span class="video-play-icon"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    <span class="video-placeholder-label">Espacio para video</span>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="social-video-card" role="listitem">
-                            <div class="video-placeholder">
-                                <!-- Incorporar aquí el video real de labor social. -->
-                                <div class="video-placeholder-content">
-                                    <span class="video-play-icon"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    <span class="video-placeholder-label">Espacio para video</span>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="social-video-card" role="listitem">
-                            <div class="video-placeholder">
-                                <!-- Incorporar aquí el video real de labor social. -->
-                                <div class="video-placeholder-content">
-                                    <span class="video-play-icon"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    <span class="video-placeholder-label">Espacio para video</span>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="social-video-card" role="listitem">
-                            <div class="video-placeholder">
-                                <!-- Incorporar aquí el video real de labor social. -->
-                                <div class="video-placeholder-content">
-                                    <span class="video-play-icon"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    <span class="video-placeholder-label">Espacio para video</span>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="social-video-card" role="listitem">
-                            <div class="video-placeholder">
-                                <!-- Incorporar aquí el video real de labor social. -->
-                                <div class="video-placeholder-content">
-                                    <span class="video-play-icon"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    <span class="video-placeholder-label">Espacio para video</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <button class="portfolio-arrow" type="button" data-carousel-next aria-label="Ver siguientes videos">
-                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                    </button>
-                    <div class="portfolio-pagination" role="group" aria-label="Seleccionar video">
-                        <button class="portfolio-indicator" type="button" data-carousel-indicator="0" aria-label="Ir al video 1" aria-pressed="true"></button>
-                        <button class="portfolio-indicator" type="button" data-carousel-indicator="1" aria-label="Ir al video 2" aria-pressed="false"></button>
-                        <button class="portfolio-indicator" type="button" data-carousel-indicator="2" aria-label="Ir al video 3" aria-pressed="false"></button>
-                        <button class="portfolio-indicator" type="button" data-carousel-indicator="3" aria-label="Ir al video 4" aria-pressed="false"></button>
-                        <button class="portfolio-indicator" type="button" data-carousel-indicator="4" aria-label="Ir al video 5" aria-pressed="false"></button>
-                    </div>
+                <div class="portfolio-project-list" data-social-projects>
+                    <!-- Proyecto 1: reemplaza src y contenidos individualmente. -->
+                    <article class="portfolio-project wow fadeInUp">
+                        <div class="portfolio-project-media">
+                            <video class="portfolio-project-video" muted loop playsinline preload="metadata" controls data-social-video>
+                                <source src="videos/target-clientes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="portfolio-project-copy">
+                            <span class="portfolio-project-category">MARKETING DIGITAL Y REDES SOCIALES</span>
+                            <h3>Impulsamos el crecimiento de tu marca</h3>
+                            <p>Creamos estrategias digitales y contenido audiovisual para fortalecer la presencia de tu negocio en redes sociales, conectar con nuevas audiencias y generar oportunidades de crecimiento.</p>
+                            <button class="portfolio-project-button" type="button" data-social-video-button aria-label="Ver video completo de Video de producto para lanzamiento">
+                                Ver video
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 2: reemplaza src y contenidos individualmente. -->
+                    <article class="portfolio-project portfolio-project-reverse wow fadeInUp">
+                        <div class="portfolio-project-media">
+                            <video class="portfolio-project-video" muted loop playsinline preload="metadata" controls data-social-video>
+                                <source src="videos/target-clientes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="portfolio-project-copy">
+                            <span class="portfolio-project-category">Campañas publicitarias</span>
+                            <h3>Campaña integral de marca</h3>
+                            <p>Desarrollamos una campaña publicitaria enfocada en mostrar el estilo de vida y los valores de una marca para conectar con su audiencia.</p>
+                            <button class="portfolio-project-button" type="button" data-social-video-button aria-label="Ver video completo de Campaña integral de marca">
+                                Ver video
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 3: reemplaza src y contenidos individualmente. -->
+                    <article class="portfolio-project wow fadeInUp">
+                        <div class="portfolio-project-media">
+                            <video class="portfolio-project-video" muted loop playsinline preload="metadata" controls data-social-video>
+                                <source src="videos/target-clientes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="portfolio-project-copy">
+                            <span class="portfolio-project-category">Contenido corporativo</span>
+                            <h3>Relato de identidad corporativa</h3>
+                            <p>Creamos un contenido audiovisual profesional para comunicar la esencia, trayectoria y propuesta de valor de una organización.</p>
+                            <button class="portfolio-project-button" type="button" data-social-video-button aria-label="Ver video completo de Relato de identidad corporativa">
+                                Ver video
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 4: reemplaza src y contenidos individualmente. -->
+                    <article class="portfolio-project portfolio-project-reverse wow fadeInUp">
+                        <div class="portfolio-project-media">
+                            <video class="portfolio-project-video" muted loop playsinline preload="metadata" controls data-social-video>
+                                <source src="videos/target-clientes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="portfolio-project-copy">
+                            <span class="portfolio-project-category">Contenido para redes</span>
+                            <h3>Contenido de marca para redes sociales</h3>
+                            <p>Diseñamos piezas verticales optimizadas para redes sociales con una estética consistente y mensajes claros orientados a generar interacción.</p>
+                            <button class="portfolio-project-button" type="button" data-social-video-button aria-label="Ver video completo de Contenido de marca para redes sociales">
+                                Ver video
+                            </button>
+                        </div>
+                    </article>
                 </div>
+
+                <dialog class="portfolio-video-lightbox" data-social-lightbox aria-label="Video completo">
+                    <button class="portfolio-video-lightbox-close" type="button" data-social-lightbox-close aria-label="Cerrar video">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                    <div class="portfolio-video-lightbox-content" data-social-lightbox-content></div>
+                </dialog>
             </div>
         </section>
 
@@ -1774,145 +1238,8 @@
 
         <!-- Template Javascript -->
         <script src="js/main.js"></script>
-        <script>
-            document.querySelectorAll("[data-portfolio-carousel]").forEach((carousel) => {
-                const track = carousel.querySelector("[data-carousel-track]");
-                const previousButton = carousel.querySelector("[data-carousel-prev]");
-                const nextButton = carousel.querySelector("[data-carousel-next]");
-                const firstCard = track.firstElementChild;
-                const indicators = carousel.querySelectorAll("[data-carousel-indicator]");
-                const updateButtons = () => {
-                    previousButton.disabled = track.scrollLeft <= 0;
-                    nextButton.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-                };
-                const updateIndicators = () => {
-                    if (!indicators.length) return;
-
-                    const trackCenter = track.getBoundingClientRect().left + track.clientWidth / 2;
-                    let activeIndex = 0;
-                    let closestDistance = Infinity;
-
-                    Array.from(track.children).forEach((card, index) => {
-                        const cardCenter = card.getBoundingClientRect().left + card.getBoundingClientRect().width / 2;
-                        const distance = Math.abs(trackCenter - cardCenter);
-                        if (distance < closestDistance) {
-                            activeIndex = index;
-                            closestDistance = distance;
-                        }
-                    });
-
-                    indicators.forEach((indicator, index) => {
-                        indicator.setAttribute("aria-pressed", String(index === activeIndex));
-                    });
-                };
-                const getScrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-                const scrollTrack = (direction) => {
-                    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-                    track.scrollBy({ left: direction * (firstCard.getBoundingClientRect().width + gap), behavior: getScrollBehavior() });
-                };
-
-                previousButton.addEventListener("click", () => scrollTrack(-1));
-                nextButton.addEventListener("click", () => scrollTrack(1));
-                indicators.forEach((indicator) => {
-                    indicator.addEventListener("click", () => {
-                        const card = track.children[Number(indicator.dataset.carouselIndicator)];
-                        if (!card) return;
-
-                        track.scrollBy({
-                            left: card.getBoundingClientRect().left - track.getBoundingClientRect().left,
-                            behavior: getScrollBehavior()
-                        });
-                    });
-                });
-                track.addEventListener("scroll", updateButtons, { passive: true });
-                track.addEventListener("scroll", updateIndicators, { passive: true });
-                window.addEventListener("resize", updateButtons);
-                window.addEventListener("resize", updateIndicators);
-                updateButtons();
-                updateIndicators();
-            });
-
-            document.querySelectorAll("[data-results-carousel]").forEach((carousel) => {
-                const track = carousel.querySelector("[data-results-track]");
-                const previousButton = carousel.querySelector("[data-results-prev]");
-                const nextButton = carousel.querySelector("[data-results-next]");
-                const pagination = carousel.querySelector("[data-results-pagination]");
-                const slides = Array.from(track.children);
-                const dialog = carousel.closest(".portfolio-results").querySelector("[data-results-lightbox]");
-                const dialogContent = dialog.querySelector("[data-results-lightbox-content]");
-                const closeDialogButton = dialog.querySelector("[data-results-lightbox-close]");
-                let indicators = [];
-                let renderedPageCount = 0;
-
-                const getVisibleCount = () => Number.parseInt(getComputedStyle(track).getPropertyValue("--results-visible-count"), 10) || 1;
-                const getPageCount = () => Math.ceil(slides.length / getVisibleCount());
-                const getPageStep = () => {
-                    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-                    return (slides[0].getBoundingClientRect().width + gap) * getVisibleCount();
-                };
-                const getScrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-                const updateButtons = () => {
-                    previousButton.disabled = track.scrollLeft <= 0;
-                    nextButton.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-                };
-                const updateIndicators = () => {
-                    const activePage = Math.min(getPageCount() - 1, Math.round(track.scrollLeft / getPageStep()));
-                    indicators.forEach((indicator, index) => {
-                        indicator.setAttribute("aria-current", String(index === activePage));
-                    });
-                };
-                const scrollToPage = (pageIndex) => {
-                    track.scrollTo({ left: pageIndex * getPageStep(), behavior: getScrollBehavior() });
-                };
-                const renderIndicators = () => {
-                    const pageCount = getPageCount();
-                    pagination.replaceChildren();
-                    indicators = Array.from({ length: pageCount }, (_, index) => {
-                        const indicator = document.createElement("button");
-                        indicator.className = "results-indicator";
-                        indicator.type = "button";
-                        indicator.setAttribute("aria-label", `Mostrar grupo ${index + 1} de ${pageCount}`);
-                        indicator.setAttribute("aria-current", String(index === 0));
-                        indicator.addEventListener("click", () => scrollToPage(index));
-                        pagination.append(indicator);
-                        return indicator;
-                    });
-                    renderedPageCount = pageCount;
-                };
-                const syncCarousel = () => {
-                    if (getPageCount() !== renderedPageCount) renderIndicators();
-                    updateButtons();
-                    updateIndicators();
-                };
-
-                previousButton.addEventListener("click", () => track.scrollBy({ left: -getPageStep(), behavior: getScrollBehavior() }));
-                nextButton.addEventListener("click", () => track.scrollBy({ left: getPageStep(), behavior: getScrollBehavior() }));
-                track.addEventListener("scroll", updateButtons, { passive: true });
-                track.addEventListener("scroll", updateIndicators, { passive: true });
-                window.addEventListener("resize", syncCarousel);
-                syncCarousel();
-
-                carousel.querySelectorAll("[data-results-image]").forEach((imageButton) => {
-                    imageButton.addEventListener("click", () => {
-                        const image = imageButton.querySelector("img");
-                        const enlargedContent = image
-                            ? image.cloneNode()
-                            : imageButton.querySelector(".results-image-placeholder").cloneNode(true);
-
-                        if (image) enlargedContent.className = "results-lightbox-image";
-                        else enlargedContent.classList.add("results-image-placeholder--zoomed");
-
-                        dialogContent.replaceChildren(enlargedContent);
-                        dialog.showModal();
-                    });
-                });
-
-                closeDialogButton.addEventListener("click", () => dialog.close());
-                dialog.addEventListener("click", (event) => {
-                    if (event.target === dialog) dialog.close();
-                });
-            });
-        </script>
+        <!-- JavaScript específico del portafolio -->
+        <script src="js/portafolio.js"></script>
     </body>
 
     </html>
