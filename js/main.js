@@ -13,7 +13,8 @@
     
     
     // Initiate the wowjs
-    new WOW().init();
+    // offset negativo: la animación arranca un poco antes de que el bloque entre en pantalla (se siente más inmediata)
+    new WOW({ offset: -80, mobile: true }).init();
     
     
    // Back to top button
